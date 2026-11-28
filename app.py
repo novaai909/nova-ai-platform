@@ -582,25 +582,23 @@ elif feature == "🌍 Website Reader":
 elif feature == "💻 Coding Lab":
     st.header("💻 NOVA Coding Lab")
     language = st.selectbox(
-        "Programming language",
-        ["Python", "JavaScript", "HTML/CSS", "Java",
-         "C++", "SQL", "Other"]
+        "Programming Language",
+        ["Python", "JavaScript", "HTML/CSS", "Java", "C++", "SQL"]
+    )
+    mode = st.selectbox(
+        "Task",
+        ["Write Code", "Debug Code", "Explain Code", "Optimize Code"]
     )
     task = st.text_area("Describe your coding task")
-    mode = st.selectbox(
-        "Mode", ["Write code", "Explain code",
-                 "Debug code", "Improve code"]
-    )
 
     if st.button("Run NOVA Coding Lab") and task:
         answer = ask_gemini(f"{mode} in {language}:\n{task}")
-  if answer:
-            st.session_state.code_answer = answer 
+        if answer:
+            st.session_state.code_answer = answer
 
     if st.session_state.code_answer:
         st.markdown(st.session_state.code_answer)
         answer_controls(st.session_state.code_answer, "coding")
-
 # ---------- IMAGE GENERATOR ----------
 elif feature == "🎨 AI Image Generator":
     st.header("🎨 NOVA AI Image Generator")
