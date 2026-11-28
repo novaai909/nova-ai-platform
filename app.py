@@ -147,7 +147,7 @@ if openai_key and OpenAI:
         st.sidebar.error(f"OpenAI client error: {e}")
 
 def get_gemini_models():
-    fallback = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    fallback = ["gemini-3.8-flash", "gemini-3.8-pro"]
     if not gc:
         return fallback
     try:
@@ -162,7 +162,7 @@ def get_gemini_models():
         return fallback
 
 model_options = get_gemini_models()
-preferred = "gemini-2.5-flash"
+preferred = "gemini-3.8-flash"
 selected_model = st.sidebar.selectbox(
     "Gemini model", model_options,
     index=model_options.index(preferred) if preferred in model_options else 0
