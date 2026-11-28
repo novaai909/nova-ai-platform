@@ -594,7 +594,7 @@ elif feature == "💻 Coding Lab":
 
     if st.button("Run NOVA Coding Lab") and task:
         answer = ask_gemini(f"{mode} in {language}:\n{task}")
-   if answer:
+  if answer:
             st.session_state.code_answer = answer 
 
     if st.session_state.code_answer:
