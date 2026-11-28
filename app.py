@@ -348,7 +348,7 @@ elif feature == "🧮 Calculator":
 
 # ---------------- 6 NOVA VOICE ----------------
 elif feature == "🎙️ NOVA Voice":
-  st.subheader("🎙️ NOVA Voice")
+    st.subheader("🎙️ NOVA Voice")
     st.markdown("Talk naturally with NOVA using the existing Render WebSocket backend.")
     voice_url = get_secret("NOVA_VOICE_WS_URL", "wss://nova-ai-live-voice.onrender.com/ws")
     voice_token = get_secret("NOVA_VOICE_ACCESS_TOKEN", "")
